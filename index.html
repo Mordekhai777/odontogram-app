@@ -1,0 +1,51 @@
+// app/layout.tsx
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="id">
+      <body className="min-h-screen bg-slate-50 text-slate-900">
+        <div className="flex flex-col min-h-screen">
+          {/* Desktop Navbar */}
+          <header className="hidden md:flex items-center justify-between px-8 py-4 bg-white border-b">
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-full bg-sky-500" />
+              <span className="font-semibold text-lg">OdontoScan AI</span>
+            </div>
+            <nav className="flex gap-6 text-sm">
+              <a href="/" className="hover:text-sky-600">Beranda</a>
+              <a href="/analyze" className="hover:text-sky-600">Analisis</a>
+              <a href="/history" className="hover:text-sky-600">Riwayat</a>
+              <a href="/about" className="hover:text-sky-600">Tentang</a>
+            </nav>
+          </header>
+
+          {/* Content */}
+          <main className="flex-1 max-w-5xl w-full mx-auto px-4 pb-20 pt-4 md:pt-8">
+            {children}
+          </main>
+
+          {/* Mobile Bottom Nav */}
+          <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t bg-white">
+            <div className="flex justify-around py-2 text-xs">
+              <a href="/" className="flex flex-col items-center">
+                <span>🏠</span>
+                <span>Home</span>
+              </a>
+              <a href="/analyze" className="flex flex-col items-center">
+                <span>📷</span>
+                <span>Scan</span>
+              </a>
+              <a href="/history" className="flex flex-col items-center">
+                <span>📜</span>
+                <span>Riwayat</span>
+              </a>
+              <a href="/about" className="flex flex-col items-center">
+                <span>ℹ️</span>
+                <span>Info</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </body>
+    </html>
+  );
+}
